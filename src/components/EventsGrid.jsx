@@ -69,7 +69,7 @@ const EventsGrid = ({ filters }) => {
       <div className="w-full bg-[#110000] border border-red-900 p-8 text-center rounded-sm">
         <h3 className="text-red-500 font-display font-bold uppercase tracking-widest mb-2">Error de conexión</h3>
         <p className="text-red-400/70 font-mono text-sm">{error}</p>
-        <p className="text-text-secondary mt-4 text-[11px] uppercase tracking-widest">Revisa que tu API en Railway esté encendida y respondiendo correctamente.</p>
+        <p className="text-text-secondary mt-4 text-[11px] uppercase tracking-widest">Revisa que tu API esté encendida (el plan gratuito tarda ~1 min en despertar) y respondiendo correctamente.</p>
       </div>
     );
   }

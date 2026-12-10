@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  Check the <a href="underpass-demo.up.railway.app"><strong>Live Demo Here</strong></a> and the API documentation <a href="https://underpass-api-production.up.railway.app/docs"><strong>here</strong></a> 
+  The previous Railway deployment has been taken down. Live links will be added here after the migration to AWS Amplify (see <a href="#-deployment">Deployment</a>).
 </p>
 
 ## 📚 Table of Contents
@@ -135,9 +135,12 @@ All API calls are centralized and managed via Axios, where tokens are attached a
 
 ## 🚀 Deployment
 
-The frontend is continuously deployed on **Railway**. 
+The frontend is a static Vite build hosted on **AWS Amplify Hosting** (free Basic plan). The API runs separately (Docker on Render + Neon Postgres, see the [API README](https://github.com/francobrida/UnderPass-API)).
 
-Unlike the backend (which utilizes a specific Dockerfile for PHP/Laravel configurations), this frontend utilizes Railway's automatic **Nixpacks** builder. When connected to the repository, Railway automatically detects the `package.json`, installs the Node.js environment, and runs the build script (`npm run build`).
+1. In the Amplify console, create an app from the GitHub repo. Amplify reads [`amplify.yml`](amplify.yml) (`npm ci` → `npm run build` → `dist/`).
+2. Add the environment variable `VITE_API_BASE_URL` = `https://<your-api-host>/api/v1` (Vite inlines it at build time, so redeploy after changing it).
+3. Under **Rewrites and redirects**, add a rule so React Router deep links work: source `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>`, target `/index.html`, type `200 (Rewrite)`.
+4. Copy the resulting `https://<branch>.<id>.amplifyapp.com` URL into the API's `CORS_EXTRA_ORIGINS` variable — without it the browser blocks login (the auth cookie is cross-site).
 
 To run it locally:
 
@@ -155,8 +158,8 @@ npm run preview
 
 ### Live Links
 
-- **Frontend Demo** — [https://underpass-demo.up.railway.app/](https://underpass.up.railway.app/)
-- **API Docs** — [https://underpass-api-production.up.railway.app/docs](https://underpass-api-production.up.railway.app/docs)
+- **Frontend** — _pending first Amplify deploy_
+- **API Docs** — _pending first Render deploy_ (`/docs` on the API host)
 
 ## 🔐 Test Credentials
 

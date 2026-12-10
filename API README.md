@@ -2,7 +2,6 @@
 
 UnderPass is a specialized REST API designed for the management and community-driven curation of electronic music events within the Barcelona local scene. It features a unique trust-based verification system, physical attendance validation via QR/Stamps, and a qualitative feedback loop.
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://underpass-api-production.up.railway.app/api/v1/)
 
 ---
 
@@ -36,7 +35,7 @@ The API follows RESTful conventions, is fully versioned under `/api/v1/`, and us
 * **Database:** MySQL 8.0
 * **Documentation:** Scribe + Scalar (Interactive UI)
 * **Containerization:** Docker + Docker Compose
-* **Deployment:** Railway (FrankenPHP)
+* **Deployment:** Docker on Render + Neon Postgres (see the API repo README)
 
 ---
 
@@ -67,11 +66,6 @@ The project follows a rigorous testing strategy to ensure all endpoints are func
 * **Run Tests Locally:**
     ```bash
     php artisan test
-    ```
-* **Run Tests on Production (Railway):**
-    You can trigger tests directly on the container via Railway CLI:
-    ```bash
-    railway run php artisan test
     ```
 
 ---
@@ -182,10 +176,8 @@ The project includes a multi-container setup via Docker Compose.
 ```bash
 docker-compose up -d --build
 ```
-### Production Deployment (Railway)
-This API is served via **FrankenPHP**.
-* **Live API:** `https://underpass-api-production.up.railway.app/api/v1/`
-* **Live Docs:** `https://underpass-api-production.up.railway.app/docs`
+### Production Deployment
+The Railway deployment was taken down. Deployment instructions live in the API repo README (Render + Neon).
 
 ---
 
